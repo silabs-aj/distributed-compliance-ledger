@@ -110,7 +110,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
       - name: Store test coverage
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: unit_cover
           path: cover.out
@@ -142,7 +142,7 @@ jobs:
         shell: bash
         run: go tool covdata textfmt -i=integration_tests/gocover -o cover.out
       - name: Store test coverage
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: integration_cover
           path: cover.out
@@ -196,7 +196,7 @@ jobs:
         shell: bash
         run: go tool cover -html=cover.out -o cover.html
       - name: Upload test coverage
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: test_coverage
           path: |
